@@ -1,0 +1,74 @@
+<header class="header" [class.scrolled]="isScrolled()">
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <a href="#hero" class="brand-link">
+          <span class="brand-text">{{ portfolioData().name }}</span>
+        </a>
+      </div>
+
+      <div class="nav-menu" [class.mobile-menu-open]="mobileMenuOpen()">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="#hero" class="nav-link" (click)="closeMobileMenu()">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#about" class="nav-link" (click)="closeMobileMenu()">About</a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link" (click)="closeMobileMenu()">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link" (click)="closeMobileMenu()">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a href="#creative" class="nav-link" (click)="closeMobileMenu()">Creative</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contact" class="nav-link" (click)="closeMobileMenu()">Contact</a>
+          </li>
+        </ul>
+
+        <div class="nav-actions">
+          <button 
+            class="theme-toggle" 
+            (click)="toggleTheme()"
+            [attr.aria-label]="currentTheme() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'"
+            title="Toggle theme"
+          >
+            @if (currentTheme() === 'light') {
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"/>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+              </svg>
+            } @else {
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            }
+          </button>
+
+          <a 
+            href="#contact" 
+            class="cta-button"
+            (click)="closeMobileMenu()"
+          >
+            Get In Touch
+          </a>
+        </div>
+      </div>
+
+      <button 
+        class="mobile-menu-toggle" 
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobile-menu"
+        [attr.aria-label]="mobileMenuOpen() ? 'Close menu' : 'Open menu'"
+      >
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>

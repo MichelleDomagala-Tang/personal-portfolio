@@ -1,0 +1,116 @@
+<section id="creative" class="creative">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Fun Stuff & Experiments</h2>
+      <p class="section-subtitle">Where creativity meets code ✨</p>
+    </div>
+
+    <div class="creative-grid">
+      <div class="creative-card music-player">
+        <div class="card-header">
+          <span class="card-icon">🎵</span>
+          <h3>Currently Playing</h3>
+        </div>
+        <div class="music-content">
+          <div class="album-art">
+            <div class="vinyl-record" [class.spinning]="isPlaying()">
+              <div class="vinyl-center"></div>
+            </div>
+          </div>
+          <div class="track-info">
+            <h4>{{ currentTrack().title }}</h4>
+            <p>{{ currentTrack().artist }}</p>
+            <div class="controls">
+              <button class="control-btn" (click)="togglePlay()">
+                {{ isPlaying() ? '⏸️' : '▶️' }}
+              </button>
+              <button class="control-btn" (click)="nextTrack()">
+                ⏭️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="creative-card coffee-counter">
+        <div class="card-header">
+          <span class="card-icon">☕</span>
+          <h3>Coffee Counter</h3>
+        </div>
+        <div class="coffee-content">
+          <div class="coffee-stats">
+            <div class="stat">
+              <span class="number">{{ coffeeCount() }}</span>
+              <span class="label">Cups Today</span>
+            </div>
+            <div class="coffee-types">
+              <div class="coffee-type" *ngFor="let type of coffeeTypes">
+                <span class="type-name">{{ type.name }}</span>
+                <div class="type-bar">
+                  <div class="type-fill" [style.width.%]="type.percentage"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="coffee-btn" (click)="addCoffee()">
+            +1 Coffee
+          </button>
+        </div>
+      </div>
+
+      <div class="creative-card code-jokes">
+        <div class="card-header">
+          <span class="card-icon">😄</span>
+          <h3>Developer Jokes</h3>
+        </div>
+        <div class="joke-content">
+          <div class="joke">
+            <p class="joke-text">{{ currentJoke().setup }}</p>
+            <p class="joke-punchline" [class.revealed]="jokeRevealed()">
+              {{ currentJoke().punchline }}
+            </p>
+          </div>
+          <div class="joke-controls">
+            <button class="joke-btn" (click)="revealPunchline()">
+              {{ jokeRevealed() ? 'Hide' : 'Reveal' }} Punchline
+            </button>
+            <button class="joke-btn" (click)="nextJoke()">
+              Next Joke
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="creative-terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">developer_terminal</span>
+        </div>
+        <div class="terminal-content">
+          <div class="terminal-line" *ngFor="let line of terminalHistoryValue">
+            <span class="prompt">$</span>
+            <span class="command">{{ line.command }}</span>
+          </div>
+          <div class="terminal-line current">
+            <span class="prompt">$</span>
+            <input 
+              type="text" 
+              class="terminal-input" 
+              [(ngModel)]="currentCommand"
+              (keydown.enter)="executeCommand()"
+              placeholder="Type a command..."
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="easter-egg">
+      <p class="hint">Psst... try typing 'help' in the terminal above 😉</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,97 @@
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">More than just code - a story of passion and growth</p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-main">
+        <div class="about-text">
+          <div class="bio-card">
+            <h3>Hey there! 👋</h3>
+            <p class="bio-text">
+              I'm {{ portfolioData().name }}, a passionate full-stack developer who loves crafting 
+              beautiful, functional web experiences. My journey in tech started with curiosity 
+              and has evolved into a career built on continuous learning and creative problem-solving.
+            </p>
+            <p class="bio-text">
+              When I'm not coding, you'll find me exploring new technologies, contributing to 
+              open-source projects, or enjoying a good cup of coffee while planning my next adventure.
+            </p>
+          </div>
+
+          <div class="fun-facts">
+            <h4>Fun Facts About Me</h4>
+            <div class="facts-grid">
+              @for (fact of portfolioData().hobbies; track $index) {
+                <div class="fact-item">
+                  <span class="fact-icon">{{ fact.icon }}</span>
+                  <span class="fact-text">{{ fact.description }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="about-visual">
+          <div class="profile-card">
+            <div class="profile-image">
+              <div class="avatar-placeholder">
+                <span class="avatar-text">👨‍💻</span>
+              </div>
+            </div>
+            <div class="profile-info">
+              <h3>{{ portfolioData().name }}</h3>
+              <p class="profile-title">{{ portfolioData().name }}</p>
+              <div class="profile-stats">
+                <div class="stat">
+                  <span class="stat-number">{{ portfolioData().experience }}+</span>
+                  <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-number">{{ portfolioData().projects.length }}</span>
+                  <span class="stat-label">Projects Completed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-section">
+        <h3>My Journey</h3>
+        <div class="timeline">
+          @for (experience of portfolioData().experience; track experience.id) {
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <div class="timeline-header">
+                  <h4>{{ experience.title }}</h4>
+                  <span class="timeline-company">{{ experience.company }}</span>
+                  <span class="timeline-period">{{ experience.period }}</span>
+                </div>
+                <p>{{ experience.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="hobbies-section">
+        <h3>Beyond the Keyboard</h3>
+        <div class="hobbies-grid">
+          @for (hobby of portfolioData().hobbies; track hobby.name) {
+            <div class="hobby-card">
+              <div class="hobby-icon">{{ hobby.icon }}</div>
+              <div class="hobby-info">
+                <h4>{{ hobby.name }}</h4>
+                <p>{{ hobby.description }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

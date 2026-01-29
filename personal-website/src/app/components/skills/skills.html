@@ -1,0 +1,55 @@
+<section id="skills" class="skills">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Skills & Expertise</h2>
+      <p class="section-subtitle">Technologies I love working with</p>
+    </div>
+
+    <div class="skills-content">
+      <div class="skills-stats">
+        <div class="stat-card">
+          <span class="stat-number">{{ totalSkills() }}</span>
+          <span class="stat-label">Technologies</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">{{ yearsExperience() }}+</span>
+          <span class="stat-label">Years Experience</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">{{ completedProjects() }}</span>
+          <span class="stat-label">Projects Completed</span>
+        </div>
+      </div>
+
+      <div class="skills-categories">
+        @for (category of skillsData(); track category.category) {
+          <div class="category-card">
+            <div class="category-header">
+              <span class="category-icon">🔧</span>
+              <h3 class="category-name">{{ category.category }}</h3>
+            </div>
+            <div class="skills-list">
+              @for (skill of category.items; track skill.name) {
+                <div class="skill-item">
+                  <div class="skill-info">
+                    <span class="skill-name">{{ skill.icon }} {{ skill.name }}</span>
+                    <span class="skill-level">{{ skill.level }}%</span>
+                  </div>
+                  <div class="skill-progress">
+                    <div class="progress-bar">
+                      <div 
+                        class="progress-fill" 
+                        [style.width.%]="skill.level"
+                        [attr.aria-label]="'Skill level: ' + skill.level + '%'"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

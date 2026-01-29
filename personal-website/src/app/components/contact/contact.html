@@ -1,0 +1,124 @@
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Let's Connect!</h2>
+      <p class="section-subtitle">Have a project in mind or just want to chat? I'd love to hear from you!</p>
+    </div>
+
+    <div class="contact-content">
+      <div class="contact-form-card">
+        <form class="contact-form" (ngSubmit)="onSubmit()">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              [(ngModel)]="formDataValue.name" 
+              required
+              placeholder="Your name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              [(ngModel)]="formDataValue.email" 
+              required
+              placeholder="your.email@example.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input 
+              type="text" 
+              id="subject" 
+              name="subject" 
+              [(ngModel)]="formDataValue.subject" 
+              required
+              placeholder="What's this about?"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              [(ngModel)]="formDataValue.message" 
+              required
+              rows="5"
+              placeholder="Tell me about your project..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting()">
+            {{ isSubmitting() ? 'Sending...' : 'Send Message' }} 🚀
+          </button>
+
+          @if (submitStatus()) {
+            <div class="submit-message" [class.success]="submitStatus() === 'success'" [class.error]="submitStatus() === 'error'">
+              {{ submitMessage() }}
+            </div>
+          }
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <div class="info-card">
+          <h3>Get in Touch</h3>
+          <div class="contact-methods">
+            <div class="contact-method">
+              <span class="method-icon">📧</span>
+              <div class="method-info">
+                <span class="method-label">Email</span>
+                <a [href]="'mailto:' + portfolioData().contact.email" class="method-value">
+                  {{ portfolioData().contact.email }}
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-icon">🐙</span>
+              <div class="method-info">
+                <span class="method-label">GitHub</span>
+                <a [href]="portfolioData().contact.github" target="_blank" class="method-value">
+                  github.com/michelledt
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-icon">💼</span>
+              <div class="method-info">
+                <span class="method-label">LinkedIn</span>
+                <a [href]="portfolioData().contact.linkedin" target="_blank" class="method-value">
+                  linkedin.com/in/michelledt
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-method">
+              <span class="method-icon">🐦</span>
+              <div class="method-info">
+                <span class="method-label">Twitter</span>
+                <a [href]="portfolioData().contact.twitter" target="_blank" class="method-value">
+                  @michelledt_dev
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fun-fact">
+          <h4>Fun Fact</h4>
+          <p>I respond to emails faster than a JavaScript event loop! ⚡ Usually within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
